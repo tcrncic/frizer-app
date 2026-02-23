@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Usluge</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+{% for usluga in object_list %}
+    <div class="bg-white p-4 rounded shadow">
+        <p class="font-semibold text-lg">{{ usluga.naziv }}</p>
+        <p>Trajanje: {{ usluga.trajanje }} min</p>
+        <p>Cijena: {{ usluga.cijena }} €</p>
+        <p>{{ usluga.opis }}</p>
+    </div>
+{% empty %}
+<p>Nema usluga.</p>
+{% endfor %}
+</div>
+{% endblock %}

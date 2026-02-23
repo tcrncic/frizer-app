@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Lista Termina</h1>
+
+<form method="get" class="mb-4">
+    <input 
+        type="text" 
+        name="q" 
+        placeholder="Pretraži uslugu"
+        class="border p-2 rounded mr-2"
+    >
+    <button class="px-3 py-1 bg-gray-700 text-white rounded hover:bg-gray-900">Pretraži</button>
+</form>
+
+<div id="rezultati">
+{% for termin in object_list %}
+    <div class="bg-white p-4 rounded shadow mb-3 flex justify-between items-center">
+        <div>
+            <p class="font-semibold">{{ termin.usluga }} - {{ termin.datum }} u {{ termin.vrijeme }}</p>
+            <p class="text-gray-600">Frizer: {{ termin.frizer }} | Status: {{ termin.get_status_display }}</p>
+        </div>
+        {% if user == termin.korisnik %}
+        <div class="flex space-x-2">
+             {% if termin.status == "rezerviran" %}
+            <a href="{% url 'termin_update' termin.pk %}" class="px-3 py-1 bg-yellow-400 rounded hover:bg-yellow-500">Uredi</a>
+             {% endif %}
+            <a href="{% url 'termin_delete' termin.pk %}" class="px-3 py-1 bg-red-500 rounded hover:bg-red-600">Obriši</a>
+        </div>
+        {% endif %}
+    </div>
+{% empty %}
+<p>Nema termina.</p>
+{% endfor %}
+</div>
+{% endblock %}
